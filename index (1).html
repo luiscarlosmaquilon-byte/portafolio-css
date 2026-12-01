@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio de Luis Carlos Maquilon, aprendiz de Análisis y Desarrollo de Software del SENA.">
+    <title>Luis Carlos Maquilon | Portafolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Lora:wght@400;500;600&family=Marcellus+SC&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+    <!-- ENCABEZADO: menú y nombre -->
+    <header class="banner">
+        <div class="barra">
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger" aria-label="Abrir menú">&#9776;</label>
+            <nav class="nav-menu" aria-label="Navegación principal">
+                <a href="#perfil">Perfil</a>
+                <a href="#sobre-mi">Sobre mí</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <button type="button" id="btn-tema" class="btn-tema" aria-label="Cambiar entre tema claro y oscuro">&#9680;</button>
+        </div>
+
+        <div class="titulo">
+            <span class="estrella" aria-hidden="true">&#10022;</span>
+            <h1>Luis Carlos Maquilon</h1>
+            <p class="rol">Aprendiz en Análisis y Desarrollo de Software</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="perfil" id="perfil">
+
+            <!-- COLUMNA IZQUIERDA -->
+            <div class="col-izquierda">
+                <section>
+                    <h2>Educación:</h2>
+                    <article class="estudio">
+                        <h3><span class="anio">Actual</span> Tecnólogo en Análisis y Desarrollo de Software</h3>
+                        <p>SENA · Ficha 3534440</p>
+                    </article>
+                </section>
+
+                <section>
+                    <h2>Habilidades:</h2>
+                    <ul class="lista">
+                        <li>HTML5 y CSS3</li>
+                        <li>Diseño web responsive</li>
+                        <li>Bases de datos y SQL</li>
+                        <li>Introducción a Python</li>
+                        <li>JavaScript básico</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Herramientas:</h2>
+                    <ul class="lista">
+                        <li>Visual Studio Code</li>
+                        <li>Git y GitHub</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- COLUMNA DERECHA -->
+            <div class="col-derecha">
+                <img class="foto" src="./img/foto.jpg" width="640" height="853"
+                     alt="Retrato de Luis Carlos Maquilon sonriendo, con la camiseta del SENA">
+
+                <section id="sobre-mi">
+                    <h2>Sobre mí:</h2>
+                    <p>Vivo en Medellín y estudio Análisis y Desarrollo de Software en el SENA. Me gusta crear páginas web claras y fáciles de usar, y estoy aprendiendo bases de datos y Python.</p>
+                </section>
+
+                <section id="contacto">
+                    <h2>Contacto:</h2>
+                    <ul class="contacto">
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2l-10 7L2 6zm0 2.5V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8.5l-10 7-10-7z"/></svg>
+                            <a href="mailto:luiscarlosmaquilon@gmail.com">luiscarlosmaquilon@gmail.com</a>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                            <span>Medellín, Colombia</span>
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>
+                            <span>Aprendiz SENA, ficha 3534440</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+        <!-- PROYECTOS -->
+        <section class="proyectos" id="proyectos">
+            <h2>Proyectos:</h2>
+            <div class="proyectos-grid">
+                <article class="proyecto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg>
+                    <div>
+                        <h3>Lógica y reto creativo</h3>
+                        <p>Solución de problemas con lógica matemática y condicionales.</p>
+                    </div>
+                </article>
+                <article class="proyecto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg>
+                    <div>
+                        <h3>Maquetación web</h3>
+                        <p>Estructuras limpias con etiquetas semánticas de HTML5.</p>
+                    </div>
+                </article>
+                <article class="proyecto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg>
+                    <div>
+                        <h3>Sistema de citas EPS</h3>
+                        <p>Gestión de citas médicas con HTML, CSS, JavaScript y LocalStorage.</p>
+                    </div>
+                </article>
+                <article class="proyecto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/></svg>
+                    <div>
+                        <h3>Portafolio personal</h3>
+                        <p>Esta página, responsive y con variables CSS.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <p>&copy; 2026 Luis Carlos Maquilon | SENA</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+/* ==========================================================
+   PORTAFOLIO - Luis Carlos Maquilon
+   1 Variables · 2 Base · 3 Encabezado · 4 Perfil · 5 Contacto
+   6 Proyectos · 7 Footer · 8 Tablet y desktop
+   Mobile first: lo base es para móvil (< 768px)
+   ========================================================== */
+
+/* ========== 1. VARIABLES ========== */
+:root {
+  --color-brand: #9a5b3b;
+  --color-heading: #9a5b3b;
+  --color-bg: #fbf3e2;
+  --color-text: #6b4129;
+  --color-light: #fbf3e2;
+
+  --font-nombre: "Marcellus SC", Georgia, serif;
+  --font-titulo: "Josefin Sans", Arial, sans-serif;
+  --font-texto: "Lora", Georgia, serif;
+
+  --space: 20px;
+  --radius: 18px;
+  --transition: 0.3s ease;
+}
+
+/* Tema oscuro: solo cambia las variables */
+body.oscuro {
+  --color-brand: #7a4529;
+  --color-heading: #e0a47c;
+  --color-bg: #241812;
+  --color-text: #ecdcc8;
+}
+
+/* ========== 2. BASE ========== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+
+body {
+  margin: 0;
+  font-family: var(--font-texto);
+  line-height: 1.7;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+
+h2 {
+  margin-bottom: 14px;
+  font-family: var(--font-titulo);
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+}
+
+a { color: inherit; transition: color var(--transition); }
+a:hover { color: var(--color-heading); }
+
+:focus-visible { outline: 3px solid var(--color-heading); outline-offset: 3px; }
+
+/* ========== 3. ENCABEZADO ========== */
+.banner {
+  padding: 12px var(--space) 40px;
+  color: var(--color-light);
+  text-align: center;
+  background-color: var(--color-brand);
+  transition: background-color var(--transition);
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.menu-toggle { display: none; }
+
+.hamburger { order: 1; font-size: 1.8rem; cursor: pointer; }
+.btn-tema { order: 2; }
+
+.btn-tema {
+  width: 38px;
+  height: 38px;
+  font-size: 1.1rem;
+  color: var(--color-light);
+  background: transparent;
+  border: 1px solid rgba(251, 243, 226, 0.6);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.btn-tema:hover { background: rgba(251, 243, 226, 0.2); transform: rotate(20deg); }
+
+/* Menú oculto en móvil, se abre con el checkbox */
+.nav-menu {
+  order: 3;
+  flex-basis: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  font-family: var(--font-titulo);
+  letter-spacing: 0.06em;
+}
+
+.menu-toggle:checked ~ .nav-menu { display: flex; }
+
+.nav-menu a {
+  padding: 8px;
+  color: var(--color-light);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color var(--transition);
+}
+
+.nav-menu a:hover { color: var(--color-light); background: rgba(251, 243, 226, 0.18); }
+
+.titulo { margin-top: 20px; animation: aparecer 0.8s ease both; }
+
+.estrella { font-size: 2.2rem; }
+
+h1 {
+  font-family: var(--font-nombre);
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rol {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+}
+
+/* ========== 4. PERFIL (DOS COLUMNAS) ========== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px var(--space);
+}
+
+.perfil { display: grid; gap: 32px; }
+
+.col-izquierda,
+.col-derecha { display: grid; gap: 30px; align-content: start; }
+
+/* En móvil se muestra primero la columna de la foto */
+.col-derecha { order: -1; }
+
+.foto {
+  width: 230px;
+  height: 230px;
+  justify-self: center;
+  object-fit: cover;
+  object-position: 55% 20%;
+  border-radius: var(--radius);
+  transition: transform var(--transition);
+  animation: aparecer 0.8s ease 0.15s both;
+}
+
+.foto:hover { transform: scale(1.03); }
+
+.estudio h3 {
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--color-heading);
+}
+
+.anio {
+  margin-right: 6px;
+  font-family: var(--font-titulo);
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.estudio p { margin-top: 4px; }
+
+.lista { padding-left: 24px; }
+
+.lista li {
+  padding-left: 4px;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.lista li::marker { color: var(--color-heading); }
+.lista li:hover { transform: translateX(6px); color: var(--color-heading); }
+
+/* ========== 5. CONTACTO ========== */
+.contacto { padding: 0; list-style: none; display: grid; gap: 12px; }
+
+.contacto li { display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; }
+
+.contacto svg,
+.proyecto svg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  fill: var(--color-heading);
+  transition: transform var(--transition);
+}
+
+.contacto li:hover svg,
+.proyecto:hover svg { transform: scale(1.2); }
+
+/* ========== 6. PROYECTOS ========== */
+.proyectos {
+  position: relative;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 2px solid var(--color-heading);
+}
+
+/* Puntos en los extremos de la línea, como en el diseño */
+.proyectos::before,
+.proyectos::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--color-heading);
+  border-radius: 50%;
+}
+
+.proyectos::before { left: 0; }
+.proyectos::after { right: 0; }
+
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.proyecto {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.proyecto:hover {
+  transform: translateY(-4px);
+  background-color: color-mix(in srgb, var(--color-heading) 12%, transparent);
+}
+
+.proyecto h3 {
+  font-family: var(--font-titulo);
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  color: var(--color-heading);
+}
+
+.proyecto p { font-size: 0.95rem; line-height: 1.5; }
+
+/* ========== 7. FOOTER ========== */
+.pie {
+  padding: 22px var(--space);
+  text-align: center;
+  color: var(--color-light);
+  background-color: var(--color-brand);
+}
+
+/* ========== ANIMACIÓN ========== */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== 8. TABLET Y DESKTOP (desde 768px) ========== */
+@media (min-width: 768px) {
+  .banner { padding-bottom: 56px; }
+
+  /* Se oculta la hamburguesa y el menú queda en una fila */
+  .barra { justify-content: flex-end; gap: 16px; }
+  .hamburger { display: none; }
+
+  .nav-menu {
+    order: 1;
+    flex-basis: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+    margin-top: 0;
+  }
+
+  .btn-tema { order: 2; }
+
+  h1 { font-size: 3.2rem; }
+  .rol { font-size: 1.1rem; }
+  .titulo { margin-top: 12px; }
+
+  main { padding-top: 44px; }
+
+  /* Dos columnas con línea vertical en el centro */
+  .perfil { grid-template-columns: 1.15fr 1fr; gap: 0; }
+  .col-derecha { order: 0; }
+
+  .col-izquierda { padding-right: 36px; }
+
+  .col-derecha {
+    position: relative;
+    padding-left: 36px;
+    border-left: 2px solid var(--color-heading);
+  }
+
+  .col-derecha::before,
+  .col-derecha::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    width: 10px;
+    height: 10px;
+    background: var(--color-heading);
+    border-radius: 50%;
+  }
+
+  .col-derecha::before { top: -5px; }
+  .col-derecha::after { bottom: -5px; }
+
+  .foto { width: 100%; max-width: 300px; height: auto; aspect-ratio: 1; justify-self: start; }
+}
